@@ -22,10 +22,10 @@ const allJournal = byNewest(await getCollection('journal', ({ data }) => !data.d
 
 const projectEntries = byNewest(await getCollection('projects', ({ data }) => !data.draft));
 // The bento needs one featured project spanning two columns and two rows.
-// Settlement Engine is the deepest of the four and the one the reference
-// features; the rest fill the remaining cells, no empty ones.
+// umwayi-os is the main project (owner, 2026-12-08); the rest fill the
+// remaining cells, no empty ones.
 const featured =
-  projectEntries.find((entry) => entry.slug === 'settlement-engine') ?? projectEntries[0];
+  projectEntries.find((entry) => entry.slug === 'umwayi-os') ?? projectEntries[0];
 const otherProjects = projectEntries.filter((entry) => entry !== featured);
 
 const [nowEntry] = await getCollection('now');
