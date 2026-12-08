@@ -27,6 +27,14 @@ const projectEntries = byNewest(await getCollection('projects', ({ data }) => !d
 const featured =
   projectEntries.find((entry) => entry.slug === 'umwayi-os') ?? projectEntries[0];
 const otherProjects = projectEntries.filter((entry) => entry !== featured);
+// On a 6 column grid: the first two others sit stacked beside the featured
+// card (2 columns each); the rest go two to a row (3 columns each), and a
+// last one left alone takes the full row, so no cell stays empty.
+const otherCardSpan = (i: number) => {
+  if (i < 2) return 'lg:col-span-2';
+  const rest = otherProjects.length - 2;
+  return rest % 2 === 1 && i === otherProjects.length - 1 ? 'lg:col-span-6' : 'lg:col-span-3';
+};
 
 const [nowEntry] = await getCollection('now');
 const [linksEntry] = await getCollection('links');
@@ -375,10 +383,10 @@ const writingTabs = [
         What I'm building
       </h2>
 
-      <div class="grid gap-4 lg:grid-cols-3 lg:grid-rows-3">
+      <div class="grid gap-4 lg:grid-cols-6">
         <a
           href={withBase(`/projects/${featured.slug}`)}
-          class="tile group overflow-hidden bg-card lg:col-span-2 lg:row-span-2"
+          class="tile group overflow-hidden bg-card lg:col-span-4 lg:row-span-2"
           data-reveal
           style="--i:1"
         >
@@ -433,7 +441,7 @@ const writingTabs = [
             link={entry.data.link}
             linkLabel={entry.data.linkLabel}
             tint={i === 0}
-            class={i === 2 ? 'lg:col-span-3' : ''}
+            class={otherCardSpan(i)}
           />
         ))}
       </div>
